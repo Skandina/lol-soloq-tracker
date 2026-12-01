@@ -2,7 +2,7 @@ import os
 import requests
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 API_KEY = os.getenv("RIOT_API_KEY")
 print("API KEY loaded:", API_KEY is not None)
@@ -31,7 +31,9 @@ def get_matches():
         headers=headers,
         timeout=15
     )
-
+    
+    print("HTTP STATUS:", response.status_code)
+    print("RIOT RESPONSE:", response.text)
     response.raise_for_status()
     match_ids = response.json()
     return match_ids
