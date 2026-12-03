@@ -23,7 +23,7 @@ pipeline {
             }
         }
 
-        stage('Run Python Script') {
+/*        stage('Run Python Script') {
             steps {
                 withCredentials([
                     string(credentialsId: 'riot-api-key', variable: 'RIOT_API_KEY'),
@@ -32,11 +32,11 @@ pipeline {
                     bat '"C:\\Python311\\python.exe" src\\main.py'
                 }
             }
-        }
-
+       }
+*/
         stage('Test') {
             steps {
-                echo 'Running tests'
+                bat '"C:\\Python311\\python.exe" -m pytest tests/ -v'
             }
         }
     }

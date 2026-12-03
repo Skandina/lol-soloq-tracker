@@ -2,13 +2,11 @@ import os
 import json
 import requests
 from dotenv import load_dotenv
-from get_matches import get_matches
 
 load_dotenv()
 
 API_KEY = os.getenv("RIOT_API_KEY")
 PUUID = os.getenv("FAKER_PUUID")
-match_ids = get_matches()
 
 def get_match_details(match_id):
     url = (

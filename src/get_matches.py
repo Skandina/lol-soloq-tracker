@@ -5,8 +5,6 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 API_KEY = os.getenv("RIOT_API_KEY")
-print("API KEY loaded:", API_KEY is not None)
-print("API KEY length:", len(API_KEY) if API_KEY else 0)
 PUUID = os.getenv("FAKER_PUUID")
 
 def get_matches():
