@@ -1,7 +1,7 @@
 from src.get_matches import get_matches
 
 def test_get_matches(monkeypatch):
-    # 가짜 Riot API 응답 / 성공상황
+    # 가짜 Riot API 응답 / 
     class FakeResponse:
         status_code = 200
         text = '["KR_123", "KR_456"]'
@@ -28,5 +28,4 @@ def test_get_matches(monkeypatch):
     )
 
     result = get_matches()
-    assert result == ["KR_999"]
-    # assert result == ["KR_123", "KR_456"]
+    assert result == ["KR_123", "KR_456"]
