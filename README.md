@@ -8,7 +8,8 @@ Currently, the project focuses on retrieving ranked solo queue match data, extra
 ## Tech Stack
 * Python  
 * Riot Games API  
-* Jenkins  
+* Jenkins
+* pytest
 * Git / GitHub  
 * JSON  
 
@@ -16,17 +17,32 @@ Currently, the project focuses on retrieving ranked solo queue match data, extra
 * Retrieve recent ranked solo queue matches  
 * Extract champion, KDA, and match results  
 * Store match data in JSON with duplicate detection  
-* Automate execution through Jenkins Pipeline  
-* Manage API credentials securely using Jenkins Credentials
+* Automatically run unit tests through Jenkins Pipeline on GitHub push
 
-## Pipeline
-<img width="1899" height="671" alt="image" src="https://github.com/user-attachments/assets/4be9a05b-6821-40e1-8ece-593a4b0c3a62" />
-GitHub → Jenkins → Checkout → Install Dependencies → Run Python Script → Riot Games API → JSON
 
+## CI Pipeline
+The project uses Jenkins to automate testing whenever code is pushed to GitHub.
+
+<img width="1908" height="818" alt="스크린샷 2026-12-09 230006" src="https://github.com/user-attachments/assets/a13a1977-1211-4c83-97ac-8645b35d0f66" />
+
+**GitHub Push → GitHub Webhook → Jenkins Pipeline → Install Dependencies → Run Unit Tests**
+
+Jenkins automatically executes the test suite and reports the build result as SUCCESS or FAILURE.
+
+## Testing
+* The project uses pytest for automated unit testing.
+* Current test coverage includes:
+  * Match retrieval: Tests match ID retrieval using a mocked Riot API response.
+  * Data storage: Tests saving match data to a JSON file.
+  * Duplicate prevention: Verifies that duplicate matches are not saved.
+  * Tests can be executed locally using:
+```bash
+python -m pytest tests/ -v
+```
+
+The tests use mocked responses and temporary directories to avoid making real API requests or modifying actual project data.
 ## Future Development
 * Track multiple professional players  
-* Add competitive match data  
 * Implement performance statistics and data analysis  
-* Add automated testing and cloud deployment  
-
-#TEST
+* Expand unit test coverage
+* Add integration tests for Riot API
